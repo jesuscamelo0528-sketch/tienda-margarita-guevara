@@ -1,0 +1,119 @@
+/* =========================================================
+   MARGARITA GUEVARA — Panel de administración (estilos)
+   ========================================================= */
+
+.admin-body{ background: var(--cream); min-height:100vh; }
+
+.admin-gate{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.admin-gate-card{
+  background: var(--white-beige); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); padding:40px 32px; text-align:center; max-width:380px;
+}
+.admin-gate-logo{ height:48px; margin-bottom:18px; }
+.admin-gate-card h2{ font-family: var(--font-display); color:var(--peanut-deep); margin:0 0 10px; }
+.admin-gate-card p{ color: var(--neutral); margin-bottom:22px; font-size:.92rem; }
+
+.admin-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 32px; background: var(--white-beige); border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:50;
+}
+.admin-header-left{ display:flex; align-items:center; gap:14px; }
+.admin-header-left img{ height:34px; }
+.admin-header-left h1{ font-family: var(--font-display); font-size:1.1rem; color:var(--peanut-deep); margin:0; }
+.admin-header-left span{ font-size:.8rem; color: var(--neutral); }
+.admin-header-right{ display:flex; gap:10px; }
+
+.admin-main{ max-width:1000px; margin:0 auto; padding:28px 20px 60px; display:flex; flex-direction:column; gap:24px; }
+
+.admin-card{
+  background: var(--white-beige); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); padding:26px 26px 30px;
+}
+.admin-card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+.admin-card h2{ font-family: var(--font-display); color:var(--peanut-deep); margin:0; font-size:1.25rem; }
+.admin-card h3{ font-family: var(--font-display); color:var(--peanut-deep); margin:0; font-size:1rem; }
+
+.admin-msg{ padding:10px 14px; border-radius: var(--radius-sm); margin-bottom:16px; font-size:.88rem; }
+.admin-msg.error{ background:#F7E3E0; color: var(--terracota-deep); border:1px solid var(--terracota); }
+.admin-msg.success{ background:#E6EFE0; color:#3F6B2E; border:1px solid #8FB579; }
+
+.admin-form{ display:flex; flex-direction:column; gap:16px; }
+.admin-form-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; }
+.admin-form label{ display:flex; flex-direction:column; gap:6px; font-size:.82rem; color: var(--peanut); }
+.admin-form input[type=text], .admin-form input[type=number], .admin-form select, .admin-form textarea{
+  padding:11px 13px; border-radius: var(--radius-sm); border:1px solid var(--line);
+  background: var(--cream); font-family: var(--font-body); font-size:.92rem; color: var(--peanut-deep);
+}
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus{
+  outline:2px solid var(--terracota); outline-offset:1px;
+}
+.admin-inline-check{ flex-direction:row !important; align-items:center; gap:8px !important; font-size:.88rem; }
+.admin-inline-check input{ width:auto; }
+
+.admin-subhead{ display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+.btn-sm{ padding:8px 14px; font-size:.8rem; }
+.btn-danger{ background: var(--terracota-deep); color:#fff; border:none; }
+.btn-danger:hover{ background:#7c3620; }
+
+.admin-file-btn{ display:inline-flex; align-items:center; cursor:pointer; margin:0; }
+
+.color-rows{ display:flex; flex-direction:column; gap:10px; }
+.color-row{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background: var(--cream); border:1px solid var(--line); border-radius: var(--radius-sm); padding:10px;
+}
+.color-row .color-name{ flex:1; min-width:120px; }
+.color-row .color-hex{ width:44px; height:38px; border:1px solid var(--line); border-radius:6px; padding:2px; }
+.color-preview{ width:38px; height:38px; border-radius:8px; object-fit:cover; }
+
+.gallery-preview{ display:flex; flex-wrap:wrap; gap:10px; }
+.gallery-thumb{ position:relative; width:70px; height:70px; }
+.gallery-thumb img{ width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.gallery-thumb button{
+  position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%;
+  background: var(--terracota-deep); color:#fff; border:none; font-size:.7rem; line-height:1;
+}
+
+.admin-form-actions{ margin-top:6px; }
+
+.admin-table-wrap{ overflow-x:auto; }
+.admin-table{ width:100%; border-collapse:collapse; font-size:.88rem; }
+.admin-table th{
+  text-align:left; padding:10px 12px; color: var(--neutral); font-weight:500;
+  border-bottom:1px solid var(--line); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em;
+}
+.admin-table td{ padding:10px 12px; border-bottom:1px solid var(--chalk-beige); color: var(--peanut-deep); }
+.admin-thumb{ width:46px; height:46px; object-fit:cover; border-radius:8px; }
+.admin-oldprice{ text-decoration:line-through; color: var(--neutral); font-size:.8rem; }
+.admin-row-actions{ display:flex; gap:8px; white-space:nowrap; }
+
+@media (max-width: 640px){
+  .admin-form-grid{ grid-template-columns: 1fr; }
+  .admin-header{ padding:14px 16px; }
+  .admin-header-left h1{ font-size:.95rem; }
+}
+
+.video-preview{ display:flex; align-items:center; gap:14px; margin-top:4px; }
+.video-preview video{ width:160px; border-radius:8px; background:#000; }
+.video-preview button{
+  background: var(--terracota-deep); color:#fff; border:none; border-radius: var(--radius-sm);
+  padding:8px 12px; font-size:.8rem;
+}
+
+/* ---------------- Apariencia (colores de la tienda) ---------------- */
+.admin-hint{ color: var(--neutral); font-size:.85rem; margin:-8px 0 16px; }
+.color-fields-grid{
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:16px;
+}
+.color-field{
+  display:flex; flex-direction:column; gap:6px; font-size:.82rem; color: var(--peanut);
+  background: var(--white-beige); border:1px solid var(--line); border-radius: var(--radius-sm);
+  padding:12px;
+}
+.color-field-hint{ font-size:.72rem; color: var(--neutral); }
+.color-field input[type=color]{
+  width:100%; height:40px; border:1px solid var(--line); border-radius:8px; padding:2px; cursor:pointer;
+}

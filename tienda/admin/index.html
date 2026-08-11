@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de administración — Margarita Guevara</title>
+<link rel="icon" href="../img/brand/logo.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- Pantalla de acceso restringido (se muestra si no hay sesión de administradora) -->
+<div id="adminGate" class="admin-gate" style="display:none;">
+  <div class="admin-gate-card">
+    <img src="../img/brand/logo.png" alt="Margarita Guevara" class="admin-gate-logo">
+    <h2>Acceso solo para administradoras</h2>
+    <p>Inicia sesión con una cuenta de administradora para entrar al panel.</p>
+    <a href="../index.html" class="btn btn-primary">Ir a iniciar sesión</a>
+  </div>
+</div>
+
+<!-- Panel (se muestra cuando la sesión es válida y es admin) -->
+<div id="adminApp" style="display:none;">
+
+  <header class="admin-header">
+    <div class="admin-header-left">
+      <img src="../img/brand/logo.png" alt="Margarita Guevara">
+      <div>
+        <h1>Panel de administración</h1>
+        <span id="adminWelcome"></span>
+      </div>
+    </div>
+    <div class="admin-header-right">
+      <a href="../index.html" class="btn btn-outline">Ver tienda</a>
+      <button class="btn btn-outline" id="adminLogoutBtn">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <section class="admin-card">
+      <h2>Configuración de la tienda</h2>
+      <p class="admin-msg" id="settingsMsg" style="display:none;"></p>
+      <form id="settingsForm" class="admin-form">
+        <label style="max-width:320px;">Número de WhatsApp para pedidos
+          <input type="text" id="s_whatsapp" placeholder="Ej: 573001234567 (código país + número, sin +, sin espacios)" required>
+        </label>
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary">Guardar número</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <h2>Apariencia</h2>
+      <p class="admin-hint">Cambia los colores de toda la tienda. Se aplican al instante para todas las visitantes, sin tocar código.</p>
+      <p class="admin-msg" id="appearanceMsg" style="display:none;"></p>
+      <form id="appearanceForm" class="admin-form">
+        <div class="color-fields-grid">
+          <label class="color-field">Color principal
+            <span class="color-field-hint">Botones, precios</span>
+            <input type="color" id="c_primary" value="#BD5F3B">
+          </label>
+          <label class="color-field">Principal (oscuro)
+            <span class="color-field-hint">Hover de botones</span>
+            <input type="color" id="c_primary_dark" value="#9C4B2C">
+          </label>
+          <label class="color-field">Dorado
+            <span class="color-field-hint">Detalles e insignias</span>
+            <input type="color" id="c_gold" value="#B8925A">
+          </label>
+          <label class="color-field">Fondo
+            <span class="color-field-hint">Fondo general del sitio</span>
+            <input type="color" id="c_bg" value="#F7F0E4">
+          </label>
+          <label class="color-field">Fondo alterno
+            <span class="color-field-hint">Secciones intercaladas</span>
+            <input type="color" id="c_bg_alt" value="#EFE4D2">
+          </label>
+        </div>
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary">Guardar colores</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <div class="admin-card-head">
+        <h2 id="formTitle">Agregar nuevo producto</h2>
+        <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancelar edición</button>
+      </div>
+
+      <p class="admin-msg" id="formMsg" style="display:none;"></p>
+
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="p_originalId" value="">
+
+        <div class="admin-form-grid">
+          <label>Nombre del producto
+            <input type="text" id="p_name" required placeholder="Ej: Sandalias Planas">
+          </label>
+          <label>Categoría
+            <select id="p_category" required>
+              <option value="calzado">Calzado</option>
+              <option value="ropa">Ropa</option>
+            </select>
+          </label>
+          <label>Etiqueta (opcional)
+            <input type="text" id="p_tag" placeholder="Ej: Nueva colección">
+          </label>
+          <label>Precio (COP)
+            <input type="number" id="p_price" min="0" step="100" required placeholder="Ej: 65900">
+          </label>
+          <label>Precio anterior (opcional, para mostrar descuento)
+            <input type="number" id="p_oldPrice" min="0" step="100" placeholder="Ej: 80000">
+          </label>
+          <label>Tallas disponibles (separadas por coma)
+            <input type="text" id="p_sizes" required placeholder="35,36,37,38,39,40">
+          </label>
+        </div>
+
+        <label>Descripción
+          <textarea id="p_desc" rows="3" placeholder="Describe el producto..."></textarea>
+        </label>
+
+        <label class="admin-inline-check">
+          <input type="checkbox" id="p_active" checked> Producto visible en la tienda
+        </label>
+        <label class="admin-inline-check">
+          <input type="checkbox" id="p_soldOut"> Marcar como agotado (se ve en la tienda pero no se puede comprar)
+        </label>
+
+        <div class="admin-subhead">
+          <h3>Colores e imágenes</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="addColorBtn">+ Agregar color</button>
+        </div>
+        <div id="colorRows" class="color-rows"></div>
+
+        <div class="admin-subhead">
+          <h3>Galería adicional (opcional)</h3>
+          <label class="btn btn-outline btn-sm admin-file-btn">
+            Subir imágenes de galería
+            <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none;">
+          </label>
+        </div>
+        <div id="galleryPreview" class="gallery-preview"></div>
+
+        <div class="admin-subhead">
+          <h3>Video del producto (opcional)</h3>
+          <label class="btn btn-outline btn-sm admin-file-btn">
+            Subir video
+            <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime,video/webm" style="display:none;">
+          </label>
+        </div>
+        <div id="videoPreviewWrap"></div>
+        <input type="hidden" id="p_video" value="">
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn btn-primary" id="submitProductBtn">Crear producto</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <h2>Productos en la tienda</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th></th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Estado</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+  <span>Listo</span>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
